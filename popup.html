@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Header Edit</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">
+      <img src="icons/48.png" alt="" width="40" height="40">
+      <div>
+        <h1>Header Edit</h1>
+        <p>Your requests, your rules. 😎</p>
+      </div>
+    </div>
+    <div class="master">
+      <button id="master" class="switch" type="button" role="switch" aria-label="Enable header overrides" aria-checked="true" disabled>
+        <span class="switch-track" aria-hidden="true"></span>
+        <span id="master-label">On</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section id="rule-list" aria-labelledby="rules-title" aria-busy="true">
+      <div class="section-heading">
+        <div>
+          <h2 id="rules-title" tabindex="-1">Overrides</h2>
+          <p id="rule-count">Loading rules…</p>
+        </div>
+        <button id="add" class="primary" type="button" disabled><span aria-hidden="true">+</span> New rule</button>
+      </div>
+      <ul id="rules"></ul>
+      <p id="empty" class="empty" hidden>Create a rule to add or replace a request header.</p>
+    </section>
+
+    <section id="editor" aria-labelledby="editor-title" hidden>
+      <div class="section-heading">
+        <h2 id="editor-title"></h2>
+        <button id="rule-switch" class="switch" type="button" role="switch" aria-label="Enable this rule" aria-checked="true" hidden>
+          <span class="switch-track" aria-hidden="true"></span>
+          <span id="rule-switch-label">On</span>
+        </button>
+      </div>
+      <form id="rule-form" novalidate>
+        <div class="fields">
+          <label>Header name
+            <input id="name" type="text" placeholder="X-Environment" required spellcheck="false" autocomplete="off">
+          </label>
+          <label>Value
+            <input id="value" type="text" placeholder="true" spellcheck="false" autocomplete="off">
+          </label>
+        </div>
+
+        <label class="check-label">
+          <input id="sensitive" type="checkbox" aria-describedby="sensitive-help">
+          Sensitive value
+        </label>
+        <small id="sensitive-help">Mark tokens, passwords and other private values. Sensitive rules use HTTPS and one exact hostname.</small>
+
+        <label>Apply to
+          <select id="requests">
+            <option value="all">All requests</option>
+            <option value="some">Selected request types</option>
+          </select>
+        </label>
+        <fieldset id="type-fields" hidden>
+          <legend>Request types</legend>
+          <div id="types" class="type-grid"></div>
+        </fieldset>
+
+        <label>Destination
+          <select id="scope">
+            <option value="any">Any host</option>
+            <option value="exact">Exact host</option>
+            <option value="wildcard">Wildcard</option>
+            <option value="regex">Hostname regex</option>
+          </select>
+        </label>
+        <label id="pattern-field" hidden><span id="pattern-label"></span>
+          <input id="pattern" type="text" maxlength="2000" spellcheck="false" aria-describedby="pattern-help">
+          <small id="pattern-help"></small>
+        </label>
+        <label id="site-domains-field" hidden>Site domains
+          <input id="site-domains" type="text" placeholder="example.com, example.net" spellcheck="false" aria-describedby="site-domains-help">
+          <small id="site-domains-help">Grant access to these domains and their subdomains. Your pattern still selects the requests to change.</small>
+        </label>
+        <label id="initiator-field" hidden>Sites making cross-origin requests (optional)
+          <input id="initiator-hosts" type="text" placeholder="app.example.com" spellcheck="false" aria-describedby="initiator-help">
+          <small id="initiator-help">List the hostnames of pages that make requests to this destination.</small>
+        </label>
+        <small>Chrome stores your rules locally. Matching destinations receive the header values you configure.</small>
+
+        <div class="form-actions">
+          <button id="delete" class="danger" type="button" hidden>Delete rule</button>
+          <button id="cancel" class="secondary" type="button">Cancel</button>
+          <button class="primary" type="submit">Save rule</button>
+        </div>
+      </form>
+    </section>
+    <p id="error" role="alert" hidden></p>
+    <p id="announcement" class="visually-hidden" role="status"></p>
+  </main>
+</body>
+</html>

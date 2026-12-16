@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Header Edit",
+  "version": "1.1.0",
+  "description": "Set request headers globally or for selected request types and destination hosts.",
+  "permissions": ["declarativeNetRequestWithHostAccess", "storage"],
+  "optional_host_permissions": ["*://*/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": {
+    "default_title": "Header Edit",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png" }
+  },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" }
+}
